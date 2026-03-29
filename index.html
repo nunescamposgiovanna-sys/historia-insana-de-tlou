@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destino no Apocalipse — Edição Profissional</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root{
+      --bg:#0b0d0c;
+      --card:rgba(13,15,14,0.90);
+      --card2:rgba(255,255,255,0.05);
+      --line:rgba(255,255,255,0.08);
+      --text:#f3f0ea;
+      --muted:#c8c3bc;
+      --accent:#b74a3d;
+      --accent2:#748f53;
+      --danger:#cf6a5e;
+      --good:#79b874;
+      --gold:#d5b56b;
+      --blue:#6ea5d2;
+      --shadow:0 26px 70px rgba(0,0,0,0.48);
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(8,9,9,0.56), rgba(8,9,9,0.92)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80")
+        center/cover no-repeat fixed;
+    }
+
+    body { min-height: 100vh; }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 14px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1180px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(0,0,0,0.18);
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.6fr 0.95fr;
+    }
+
+    .main {
+      padding: 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .side {
+      padding: 24px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    h1 {
+      font-size: 2.6rem;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      color: #f1e7dc;
+    }
+
+    p { line-height: 1.68; }
+
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 780px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .panel, .question-card, .result-card, .start-box {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .start-box {
+      padding: 22px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+
+    .input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.96);
+      color: #141414;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .choice-btn, .main-btn, .secondary-btn, .option-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      color: white;
+      transition: transform 0.18s ease, filter 0.18s ease;
+      font-size: 1rem;
+    }
+
+    .choice-btn:hover, .main-btn:hover, .secondary-btn:hover, .option-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .choice-btn, .main-btn {
+      background: var(--accent);
+      font-weight: bold;
+    }
+
+    .secondary-btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--line);
+      font-weight: bold;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      line-height: 1.48;
+    }
+
+    .option-btn strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #fff6ef;
+      font-size: 1rem;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 0.25s ease;
+    }
+
+    .question-title {
+      color: #ffd8c4;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.28rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    .flash {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: #efe9e0;
+      display: none;
+    }
+
+    .side-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stat-line { margin-bottom: 10px; }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: #eee8df;
+      font-size: 0.93rem;
+    }
+
+    .mini-wrap {
+      width: 100%;
+      height: 9px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .energy { background: #ef8d5e; }
+    .morale { background: #8bc37f; }
+    .trust { background: #6da8d4; }
+    .bondmate { background: #d0a0e4; }
+
+    .courage { background: #d36b5d; }
+    .empathy { background: #7db67b; }
+    .strategy { background: #6ea1cf; }
+    .instinct { background: #c58adb; }
+    .bond { background: #d8b35f; }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(183,74,61,0.18);
+      border: 1px solid rgba(183,74,61,0.32);
+      color: #ffd4cb;
+      font-weight: bold;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .result-title {
+      font-size: 1.95rem;
+      margin-bottom: 12px;
+    }
+
+    .result-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .inventory-list, .memory-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      color: #f1eee8;
+      font-size: 0.88rem;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .main { border-right: none; border-bottom: 1px solid var(--line); }
+    }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 2rem; }
+      .main, .side { padding: 16px; }
+      .question-text { font-size: 1.08rem; }
+      .result-title { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <div class="topbar">
+        <div id="topPlayer">Jogadora: —</div>
+        <div id="topCompanion">Companheira: Nessa</div>
+        <div>Modo narrativo profissional</div>
+      </div>
+
+      <div class="layout">
+        <main class="main">
+          <section id="startScreen" class="screen active">
+            <h1>Destino no Apocalipse</h1>
+            <p class="sub">
+              Uma jornada narrativa completa, com sistema de atributos, inventário, confiança, moral, energia,
+              vínculo e uma companheira fixa que reage ao tipo de pessoa que você se torna.
+            </p>
+
+            <div class="start-box">
+              <h2>Preparação</h2>
+              <input id="playerName" class="input" type="text" maxlength="24" placeholder="Seu nome no jogo" />
+              <div class="grid grid-3">
+                <button class="choice-btn" onclick="startGame(10)">10 capítulos</button>
+                <button class="choice-btn" onclick="startGame(20)">20 capítulos</button>
+                <button class="choice-btn" onclick="startGame(30)">30 capítulos</button>
+              </div>
+              <p class="small" style="margin-top:14px;">
+                Cada escolha altera sua história, seus recursos e sua relação com a jornada.
+              </p>
+            </div>
+          </section>
+
+          <section id="quizScreen" class="screen">
+            <div class="meta">
+              <div id="counter">Capítulo 1</div>
+              <div id="chapterMood">O mundo acabou rápido demais</div>
+            </div>
+
+            <div class="bar-wrap">
+              <div id="progressBar" class="bar"></div>
+            </div>
+
+            <div class="question-card">
+              <div id="questionTitle" class="question-title"></div>
+              <div id="questionText" class="question-text"></div>
+              <div id="optionsBox" class="grid"></div>
+              <div id="feedbackBox" class="flash"></div>
+            </div>
+          </section>
+
+          <section id="resultScreen" class="screen">
+            <div class="result-grid">
+              <div class="result-card">
+                <div id="resultTag" class="tag"></div>
+                <div id="resultTitle" class="result-title"></div>
+                <p id="shortSummary"></p>
+              </div>
+
+              <div class="result-card">
+                <h3>Resumo para players preguiçosos</h3>
+                <p id="lazySummary"></p>
+              </div>
+
+              <div class="result-card">
+                <h3>Sua história completa</h3>
+                <p id="fullStory"></p>
+              </div>
+
+              <div class="result-card">
+                <h3>Seu inventário final</h3>
+                <div id="finalInventory" class="inventory-list"></div>
+              </div>
+
+              <div class="result-card">
+                <h3>Seu vínculo com Nessa</h3>
+                <p id="companionEnding"></p>
+              </div>
+
+              <div class="actions">
+                <button class="main-btn" onclick="restartGame()">Jogar de novo</button>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <aside class="side">
+          <div class="side-grid">
+            <div class="panel">
+              <h3>Status</h3>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Energia</span><span id="energyValue">50</span></div>
+                <div class="mini-wrap"><div id="energyBar" class="mini-bar energy"></div></div>
+              </div>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Moral</span><span id="moraleValue">50</span></div>
+                <div class="mini-wrap"><div id="moraleBar" class="mini-bar morale"></div></div>
+              </div>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Confiança do grupo</span><span id="trustValue">50</span></div>
+                <div class="mini-wrap"><div id="trustBar" class="mini-bar trust"></div></div>
+              </div>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Vínculo com Nessa</span><span id="bondmateValue">50</span></div>
+                <div class="mini-wrap"><div id="bondmateBar" class="mini-bar bondmate"></div></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Traços</h3>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Coragem</span><span id="coragemValue">0</span></div>
+                <div class="mini-wrap"><div id="coragemBar" class="mini-bar courage"></div></div>
+              </div>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Empatia</span><span id="empatiaValue">0</span></div>
+                <div class="mini-wrap"><div id="empatiaBar" class="mini-bar empathy"></div></div>
+              </div>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Estratégia</span><span id="estrategiaValue">0</span></div>
+                <div class="mini-wrap"><div id="estrategiaBar" class="mini-bar strategy"></div></div>
+              </div>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Instinto</span><span id="instintoValue">0</span></div>
+                <div class="mini-wrap"><div id="instintoBar" class="mini-bar instinct"></div></div>
+              </div>
+
+              <div class="stat-line">
+                <div class="stat-label"><span>Vínculo</span><span id="vinculoValue">0</span></div>
+                <div class="mini-wrap"><div id="vinculoBar" class="mini-bar bond"></div></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Inventário</h3>
+              <div id="inventoryBox" class="inventory-list"></div>
+            </div>
+
+            <div class="panel">
+              <h3>Memórias recentes</h3>
+              <div id="memoryBox" class="memory-list"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [
+      {
+        title: "Dia zero",
+        mood: "O mundo virou ruína em horas.",
+        text: "Sirene, fumaça, pessoas correndo. Você percebe antes de todo mundo que algo realmente terrível começou. O que faz?",
+        options: [
+          { label:"Ajuda quem ficou preso na rua", effects:{empatia:2, coragem:1, vinculo:1, energy:-4, morale:+2}, note:"Você correu para a dor alheia em vez de se esconder.", add:["kit simples"], bondmate:+1 },
+          { label:"Fecha tudo e monta um plano", effects:{estrategia:2, instinto:1, morale:+1}, note:"Você escolheu cabeça fria antes do impulso.", add:["mapa velho"] },
+          { label:"Pega mochila e sai imediatamente", effects:{instinto:2, coragem:1}, note:"Seu corpo decidiu antes da sua cabeça.", add:["faca pequena"] },
+          { label:"Observa primeiro para entender a ameaça", effects:{estrategia:1, instinto:2}, note:"Você leu o caos antes de entrar nele.", add:["lanterna"] }
+        ]
+      },
+      {
+        title: "Estrada quebrada",
+        mood: "A culpa anda junto da sobrevivência.",
+        text: "Na estrada, um carro capotado balança levemente. Há alguém preso e vivo ali dentro.",
+        options: [
+          { label:"Tenta tirar a pessoa dali na hora", effects:{coragem:2, empatia:2, energy:-6, trust:+2}, note:"Você se arriscou por uma vida desconhecida.", add:["gaze"], bondmate:+2 },
+          { label:"Olha ao redor antes, pode ser armadilha", effects:{estrategia:2, trust:+1}, note:"Você separa ajuda de ingenuidade." },
+          { label:"Segue em frente. Parar agora pode matar você também", effects:{instinto:2, morale:-2}, note:"Você escolheu continuar, mesmo levando a cena com você.", bondmate:-1 },
+          { label:"Ajuda só se tiver cobertura", effects:{vinculo:1, estrategia:1, coragem:1}, note:"Você divide o risco em vez de ignorá-lo." }
+        ]
+      },
+      {
+        title: "Mercado vazio",
+        mood: "Tudo vale mais quando falta.",
+        text: "Você entra num mercado quase intacto. Há pouca comida, remédios e uma mochila esquecida.",
+        options: [
+          { label:"Pega o máximo de comida possível", effects:{instinto:2, estrategia:1, morale:+1}, note:"Você pensou na fome antes da culpa.", add:["lata de comida","lata de comida"] },
+          { label:"Prioriza remédios e utilidades", effects:{estrategia:2, empatia:1}, note:"Você sabe que sobreviver é mais do que comer.", add:["remedios","gaze"] },
+          { label:"Leva só o suficiente e deixa algo para outros", effects:{empatia:2, morale:+2}, note:"Você ainda se recusa a endurecer completamente.", bondmate:+1 },
+          { label:"Pega a mochila extra para alguém do grupo", effects:{vinculo:2, empatia:1}, note:"Você pensa em plural.", add:["mochila"], bondmate:+2 }
+        ]
+      },
+      {
+        title: "Abrigo noturno",
+        mood: "Confiar ainda pode ser um risco.",
+        text: "Uma garota chamada Nessa oferece abrigo por uma noite num posto abandonado.",
+        options: [
+          { label:"Aceita e tenta conversar", effects:{vinculo:2, empatia:1, trust:+2, morale:+2}, note:"Você ainda quer acreditar em laços.", bondmate:+4 },
+          { label:"Aceita, mas dorme com arma por perto", effects:{instinto:2, estrategia:1, trust:-1}, note:"Você nunca baixa totalmente a guarda.", bondmate:+1 },
+          { label:"Recusa e segue sozinha", effects:{instinto:2, morale:-1}, note:"Solidão pareceu mais segura que companhia.", bondmate:-3 },
+          { label:"Aceita, mas transforma tudo em troca de informação", effects:{estrategia:2, vinculo:1}, note:"Você prefere alianças claras, não promessas vagas.", bondmate:+2 }
+        ]
+      },
+      {
+        title: "Porta trancada",
+        mood: "Nem toda resposta vale o preço.",
+        text: "Atrás de uma porta fechada, algo arrasta no escuro.",
+        options: [
+          { label:"Abre e enfrenta", effects:{coragem:2, energy:-5}, note:"Você empurrou o medo antes que ele crescesse.", add:["municao"] },
+          { label:"Procura uma forma de ver sem abrir", effects:{estrategia:2}, note:"Você prefere vantagem tática a bravura vazia." },
+          { label:"Vai embora sem confirmar nada", effects:{instinto:2}, note:"Nem toda curiosidade merece sangue." },
+          { label:"Pede ajuda para investigar", effects:{vinculo:1, estrategia:1, trust:+1}, note:"Você sabe quando dividir o peso da decisão.", bondmate:+1 }
+        ]
+      },
+      {
+        title: "Choro na madrugada",
+        mood: "A dor dos outros nem sempre vem com grito.",
+        text: "Durante a noite, Nessa começa a chorar baixinho num canto.",
+        options: [
+          { label:"Vai até ela e consola", effects:{empatia:2, vinculo:1, morale:+2, trust:+2}, note:"Você ainda sabe tocar a dor do outro.", bondmate:+5 },
+          { label:"Finge que não ouviu", effects:{instinto:1, morale:-1}, note:"Às vezes você se protege ficando distante.", bondmate:-3 },
+          { label:"Fica ao lado em silêncio", effects:{vinculo:2, trust:+2}, note:"Sua presença fala quando as palavras falham.", bondmate:+4 },
+          { label:"Diz que todos precisam aguentar", effects:{coragem:1, estrategia:1, trust:-1}, note:"Você tenta endurecer a dor para sobreviver a ela.", bondmate:-2 }
+        ]
+      },
+      {
+        title: "Comida roubada",
+        mood: "Fome testa caráter.",
+        text: "Você descobre que alguém do grupo guardou comida escondido.",
+        options: [
+          { label:"Confronta na frente de todos", effects:{coragem:2, trust:-1}, note:"Você não tolera rachaduras internas." },
+          { label:"Conversa em particular primeiro", effects:{empatia:2, estrategia:1, trust:+2}, note:"Você quer entender antes de condenar.", bondmate:+1 },
+          { label:"Guarda a informação para usar depois", effects:{estrategia:2}, note:"Você transforma falha alheia em vantagem." },
+          { label:"Expulsa imediatamente", effects:{instinto:2, trust:-3}, note:"Para você, segurança vem antes de segunda chance.", bondmate:-1 }
+        ]
+      },
+      {
+        title: "Atalho",
+        mood: "Risco rápido ou risco longo.",
+        text: "Existe um caminho curto e perigoso, e outro longo porém seguro.",
+        options: [
+          { label:"Vai pelo curto", effects:{coragem:2, instinto:1, energy:-3}, note:"Você aposta na ousadia." },
+          { label:"Vai pelo longo", effects:{estrategia:2}, note:"Você prefere cansaço a surpresa mortal." },
+          { label:"Decide com base em Nessa e no grupo", effects:{empatia:1, estrategia:1, vinculo:1}, note:"Sua rota muda quando outras vidas dependem dela.", bondmate:+2 },
+          { label:"Divide o grupo para aumentar chances", effects:{estrategia:2, coragem:1, trust:-2}, note:"Você pensa como quem joga um tabuleiro cruel.", bondmate:-1 }
+        ]
+      },
+      {
+        title: "Memória",
+        mood: "O passado às vezes pesa mais que a mochila.",
+        text: "Você encontra um objeto importante da sua vida antes do colapso.",
+        options: [
+          { label:"Guarda consigo", effects:{vinculo:2, morale:+2}, note:"Você ainda precisa de algo que te ligue ao que foi." },
+          { label:"Deixa para trás", effects:{instinto:1}, note:"Você não quer carregar mais peso do que já carrega." },
+          { label:"Entrega a Nessa", effects:{empatia:2, trust:+1}, note:"Você transformou saudade em gesto.", bondmate:+4 },
+          { label:"Usa isso como motivação", effects:{coragem:1, estrategia:1, morale:+1}, note:"Você converte memória em combustível." }
+        ]
+      },
+      {
+        title: "Inverno",
+        mood: "O frio mata devagar.",
+        text: "O grupo só consegue levar uma coisa extra.",
+        options: [
+          { label:"Cobertores", effects:{vinculo:1, empatia:1, energy:+4}, note:"Você pensou no conforto como resistência." },
+          { label:"Munição", effects:{instinto:1, coragem:1}, note:"Você teme mais o que ainda pode atacar.", add:["municao"] },
+          { label:"Remédios", effects:{empatia:2, morale:+1}, note:"Você sabe que o corpo também cai em silêncio.", add:["remedios"] },
+          { label:"Ferramentas", effects:{estrategia:2}, note:"Você prefere o que resolve mais de um problema.", add:["ferramenta"] }
+        ]
+      },
+      {
+        title: "Emboscada",
+        mood: "O mundo também caça gente.",
+        text: "Saqueadores cercam seu grupo.",
+        options: [
+          { label:"Luta para abrir caminho", effects:{coragem:2, energy:-7, morale:+1}, note:"Você virou tempestade quando encurralada." },
+          { label:"Negocia tempo", effects:{estrategia:2, trust:+1}, note:"Você compra segundos como quem compra vidas." },
+          { label:"Foge com quem der para salvar", effects:{instinto:2, trust:-1}, note:"Você aceita que nem todo mundo volta.", bondmate:-1 },
+          { label:"Distrai para os outros escaparem", effects:{coragem:2, vinculo:2, energy:-8, morale:+2}, note:"Você pagaria caro por quem importa.", bondmate:+3 }
+        ]
+      },
+      {
+        title: "Mentira necessária",
+        mood: "Proteger também pode ferir.",
+        text: "Você descobre uma verdade que destruiria a esperança de Nessa.",
+        options: [
+          { label:"Conta tudo", effects:{coragem:1, empatia:1, trust:+2}, note:"Você escolheu honestidade, mesmo dolorosa.", bondmate:+1 },
+          { label:"Esconde até o momento certo", effects:{estrategia:2}, note:"Você acredita no peso do timing." },
+          { label:"Distorce para protegê-la", effects:{empatia:2, estrategia:1, trust:-1}, note:"Você dobrou a verdade para mantê-la de pé.", bondmate:+2 },
+          { label:"Se afasta da decisão", effects:{instinto:2, trust:-2}, note:"Algumas dores você tenta evitar por completo.", bondmate:-3 }
+        ]
+      },
+      {
+        title: "Comunidade",
+        mood: "Lar pode ser milagre ou ilusão.",
+        text: "Você encontra uma comunidade protegida, com luz, comida e regras.",
+        options: [
+          { label:"Fica e tenta construir vida", effects:{vinculo:2, empatia:1, morale:+4, trust:+3}, note:"Você quer acreditar que ainda existe lar.", bondmate:+2 },
+          { label:"Fica só por um tempo", effects:{instinto:2}, note:"Você nunca baixa a guarda por completo." },
+          { label:"Vai ajudar na patrulha", effects:{coragem:2, estrategia:1}, note:"Seu lugar é onde o perigo toca os limites." },
+          { label:"Observa antes de confiar", effects:{estrategia:2}, note:"Você já viu segurança virar prisão." }
+        ]
+      },
+      {
+        title: "Luto",
+        mood: "Perder alguém muda a temperatura do mundo.",
+        text: "Uma morte te atinge de forma pessoal.",
+        options: [
+          { label:"Se fecha", effects:{instinto:2, morale:-4, trust:-2}, note:"A dor te ensinou a levantar muros.", bondmate:-2 },
+          { label:"Promete nunca mais hesitar", effects:{coragem:2, morale:+1}, note:"Você transformou culpa em aço." },
+          { label:"Fica ainda mais protetora", effects:{empatia:2, vinculo:1, trust:+1}, note:"Você respondeu à perda com mais cuidado.", bondmate:+2 },
+          { label:"Passa a agir com extrema frieza", effects:{estrategia:2, morale:-2}, note:"Você trocou calor humano por precisão." }
+        ]
+      },
+      {
+        title: "Dois lados",
+        mood: "Nem sempre existe lado limpo.",
+        text: "Dois grupos rivais oferecem proteção.",
+        options: [
+          { label:"Escolhe o menor mal", effects:{estrategia:2}, note:"Você entende que sobreviver é escolher risco calculado." },
+          { label:"Recusa os dois", effects:{instinto:2}, note:"Você não quer pertencer a ninguém." },
+          { label:"Usa um contra o outro", effects:{estrategia:2, coragem:1, trust:-2}, note:"Você joga antes de ser jogada." },
+          { label:"Fica com o mais humano", effects:{empatia:2, vinculo:1, trust:+2}, note:"Seu filtro continua sendo o coração.", bondmate:+1 }
+        ]
+      },
+      {
+        title: "Exaustão",
+        mood: "Até gente boa erra quando está quebrada.",
+        text: "Depois de dias sem dormir, alguém do grupo comete um erro grave.",
+        options: [
+          { label:"Explode e cobra duramente", effects:{coragem:1, trust:-2}, note:"Você já não tem espaço interno para delicadeza.", bondmate:-2 },
+          { label:"Reconhece o limite de todo mundo", effects:{empatia:2, trust:+2}, note:"Você enxerga fragilidade antes de culpa.", bondmate:+2 },
+          { label:"Reorganiza tudo", effects:{estrategia:2}, note:"Você corrige sistema, não só pessoa." },
+          { label:"Passa a depender só de si", effects:{instinto:2, trust:-3}, note:"Você se sente mais segura sem esperar dos outros.", bondmate:-3 }
+        ]
+      },
+      {
+        title: "Promessa",
+        mood: "Palavra dada pesa mais no fim do mundo.",
+        text: "Você prometeu levar Nessa a um lugar seguro, mas o caminho piorou.",
+        options: [
+          { label:"Cumpre custe o que custar", effects:{vinculo:2, coragem:2, morale:+2, energy:-6}, note:"Sua palavra pesa mais que seu medo.", bondmate:+5 },
+          { label:"Muda a rota, mas não desiste", effects:{estrategia:2}, note:"Você adapta sem trair o objetivo.", bondmate:+2 },
+          { label:"Reconhece que não consegue", effects:{instinto:2, morale:-2}, note:"Você sabe quando o preço passou do limite.", bondmate:-4 },
+          { label:"Tenta convencê-la a desistir", effects:{empatia:1, instinto:1}, note:"Você quer sobreviver junto, não morrer por ideia.", bondmate:-1 }
+        ]
+      },
+      {
+        title: "Passado",
+        mood: "Velhas feridas sempre encontram caminho de volta.",
+        text: "Você reencontra alguém que te feriu muito antes do colapso.",
+        options: [
+          { label:"Ajuda mesmo assim", effects:{empatia:2, trust:+1}, note:"Você não deixa o passado mandar em tudo." },
+          { label:"Ignora e vai embora", effects:{instinto:2}, note:"Você não deve nada a quem já te feriu." },
+          { label:"Confronta, mas ajuda no fim", effects:{coragem:1, empatia:1}, note:"Você precisa dizer a dor antes de seguir." },
+          { label:"Mantém por perto sem confiar", effects:{estrategia:2, trust:-1}, note:"Você administra antigas feridas como risco atual." }
+        ]
+      },
+      {
+        title: "Ponte",
+        mood: "Algumas escolhas ficam para sempre.",
+        text: "Uma ponte cede e Nessa fica para trás.",
+        options: [
+          { label:"Volta por ela", effects:{coragem:2, vinculo:1, energy:-7, morale:+2}, note:"Você correu de volta para o impossível.", bondmate:+6 },
+          { label:"Joga uma corda e orienta de longe", effects:{estrategia:2}, note:"Você ajuda melhor quando mantém a cabeça fria.", bondmate:+2 },
+          { label:"Segue. Voltar pode matar todos", effects:{instinto:2, morale:-2}, note:"Você pensou no grupo acima de um rosto.", bondmate:-7 },
+          { label:"Pede que outro vá com você", effects:{vinculo:1, estrategia:1, trust:+1}, note:"Você divide o heroísmo e o medo.", bondmate:+3 }
+        ]
+      },
+      {
+        title: "Fome",
+        mood: "O necessário também dói.",
+        text: "Sem comida e fraca, você encontra um animal no bosque.",
+        options: [
+          { label:"Caça sem hesitar", effects:{instinto:2, energy:+4}, note:"Você escolheu seguir viva." },
+          { label:"Hesita, mas faz o necessário", effects:{coragem:1, empatia:1, energy:+3}, note:"Você sofre até para sobreviver." },
+          { label:"Procura outra solução", effects:{empatia:1, estrategia:1, energy:-2}, note:"Você tenta preservar algo em si." },
+          { label:"Divide a tarefa com Nessa", effects:{vinculo:2, trust:+1}, note:"Você não quer carregar isso sozinha.", bondmate:+2 }
+        ]
+      },
+      {
+        title: "Dias calmos",
+        mood: "Paz também pode doer.",
+        text: "Por alguns dias, tudo parece quase normal.",
+        options: [
+          { label:"Se permite viver o momento", effects:{vinculo:2, empatia:1, morale:+4}, note:"Você ainda consegue sentir beleza no intervalo.", bondmate:+2 },
+          { label:"Treina e se prepara", effects:{coragem:1, estrategia:1}, note:"Você não confia em calmaria." },
+          { label:"Fica inquieta, esperando o pior", effects:{instinto:2, morale:-1}, note:"Seu corpo esqueceu como relaxar." },
+          { label:"Usa esse tempo para fortalecer laços", effects:{vinculo:2, empatia:1, trust:+3}, note:"Você sabe que união também é recurso.", bondmate:+3 }
+        ]
+      },
+      {
+        title: "Mudança interna",
+        mood: "O fim do mundo também muda a alma.",
+        text: "Você percebe que está se tornando alguém diferente de antes.",
+        options: [
+          { label:"Aceita. É assim que se sobrevive", effects:{instinto:2}, note:"Você já não luta contra o endurecimento." },
+          { label:"Luta para não perder a si mesma", effects:{empatia:2, morale:+2}, note:"Você resiste à brutalidade dentro de si." },
+          { label:"Canaliza a mudança em disciplina", effects:{estrategia:2}, note:"Você transforma dor em método." },
+          { label:"Usa a nova força para proteger os seus", effects:{coragem:1, vinculo:2}, note:"Você não quer ser forte em vão.", bondmate:+1 }
+        ]
+      },
+      {
+        title: "Colapso emocional",
+        mood: "Nem toda batalha é contra o lado de fora.",
+        text: "Nessa desaba no pior momento possível.",
+        options: [
+          { label:"Abraça e segura", effects:{empatia:2, vinculo:1, trust:+2}, note:"Você sabe que às vezes o corpo consola melhor que palavras.", bondmate:+5 },
+          { label:"Manda reagir e continuar", effects:{coragem:1, trust:-2}, note:"Você trata colapso como perigo adicional.", bondmate:-3 },
+          { label:"Afasta ela do problema e resolve o resto", effects:{estrategia:2}, note:"Você separa crise emocional de crise prática.", bondmate:+1 },
+          { label:"Fica ao lado em silêncio", effects:{vinculo:2, trust:+2}, note:"Você oferece presença antes de solução.", bondmate:+4 }
+        ]
+      },
+      {
+        title: "O que importa",
+        mood: "Toda história tem um núcleo.",
+        text: "No fim de tudo, o que mais importa para você?",
+        options: [
+          { label:"Continuar viva", effects:{instinto:2}, note:"Seu centro é resistência." },
+          { label:"Não perder quem ama", effects:{vinculo:2, empatia:1}, note:"Seu centro é ligação.", bondmate:+2 },
+          { label:"Tomar as decisões certas", effects:{estrategia:2}, note:"Seu centro é lucidez." },
+          { label:"Enfrentar o que vier", effects:{coragem:2}, note:"Seu centro é bravura." }
+        ]
+      },
+      {
+        title: "Segunda chance",
+        mood: "Sobreviver não é o mesmo que recomeçar.",
+        text: "Se o mundo desse uma segunda chance, você conseguiria recomeçar?",
+        options: [
+          { label:"Sim, com quem restou", effects:{vinculo:2, morale:+2}, note:"Você imagina futuro em plural.", bondmate:+2 },
+          { label:"Sim, mas nunca igual a antes", effects:{coragem:1, estrategia:1}, note:"Você aceita a cicatriz sem negar a vida." },
+          { label:"Talvez. Parte de mim ficou no caminho", effects:{empatia:1, instinto:1}, note:"Você segue, mas carrega ausências." },
+          { label:"Não sei se acredito mais nisso", effects:{instinto:2, morale:-2}, note:"Sobreviver ainda não significa sarar." }
+        ]
+      },
+      {
+        title: "Silêncio hostil",
+        mood: "O medo também respira.",
+        text: "Você e Nessa precisam se esconder por horas sem fazer barulho.",
+        options: [
+          { label:"Puxa conversa baixinho", effects:{vinculo:2, empatia:1, trust:+1}, note:"Até no medo você busca calor humano.", bondmate:+3 },
+          { label:"Mantém foco absoluto no silêncio", effects:{estrategia:2}, note:"Você economiza energia até nas emoções." },
+          { label:"Fica alerta sem descansar", effects:{instinto:2, energy:-3}, note:"Seu corpo não desliga em território hostil." },
+          { label:"Se coloca na frente do risco", effects:{coragem:2}, note:"Você assume o perigo sem anunciar isso.", bondmate:+1 }
+        ]
+      },
+      {
+        title: "Última bala",
+        mood: "Às vezes só resta uma decisão.",
+        text: "Você tem uma bala. Há um infectado perto e um homem armado mais longe.",
+        options: [
+          { label:"Gasta no infectado", effects:{instinto:2}, note:"Você elimina o perigo imediato." },
+          { label:"Guarda para o homem armado", effects:{estrategia:2}, note:"Você teme mais a intenção humana." },
+          { label:"Tenta sair sem atirar", effects:{empatia:1, estrategia:1}, note:"Você evita violência quando ainda é possível." },
+          { label:"Usa para proteger Nessa", effects:{vinculo:2, coragem:1}, note:"Sua prioridade vira uma pessoa, não você.", bondmate:+3 }
+        ]
+      },
+      {
+        title: "Mentira por amor",
+        mood: "Verdade e afeto raramente andam em linha reta.",
+        text: "Nessa mente para te proteger.",
+        options: [
+          { label:"Fica magoada, mas entende", effects:{empatia:2, trust:+1}, note:"Você sabe que amor também erra.", bondmate:+2 },
+          { label:"Não aceita. Mentira quebra confiança", effects:{coragem:1, vinculo:1, trust:-2}, note:"Para você, vínculo sem verdade racha por dentro.", bondmate:-3 },
+          { label:"Vai atrás da verdade sozinha", effects:{estrategia:2}, note:"Você não gosta de depender da versão dos outros." },
+          { label:"Se afasta por um tempo", effects:{instinto:2, trust:-2}, note:"Seu jeito de lidar com dor é criar distância.", bondmate:-4 }
+        ]
+      },
+      {
+        title: "Legado",
+        mood: "Se alguém contasse sua história, o que diria?",
+        text: "Como você gostaria de ser lembrada?",
+        options: [
+          { label:"Como alguém que protegeu", effects:{empatia:1, vinculo:2}, note:"Você quer que amor seja seu legado." },
+          { label:"Como alguém que nunca recuou", effects:{coragem:2}, note:"Você quer que força seja seu nome." },
+          { label:"Como alguém que pensou melhor que todos", effects:{estrategia:2}, note:"Você quer ser lembrada pela mente." },
+          { label:"Como alguém que sobreviveu a tudo", effects:{instinto:2}, note:"Você quer que sua permanência fale por si." }
+        ]
+      }
+    ];
+
+    let selectedQuestions = [];
+    let currentIndex = 0;
+    let playerName = "";
+    let memories = [];
+    let inventory = [];
+    let state = {
+      coragem: 0,
+      empatia: 0,
+      estrategia: 0,
+      instinto: 0,
+      vinculo: 0,
+      energy: 50,
+      morale: 50,
+      trust: 50,
+      bondmate: 50
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function clamp(v) {
+      return Math.max(0, Math.min(100, v));
+    }
+
+    function startGame(amount) {
+      playerName = document.getElementById("playerName").value.trim() || "Sobrevivente";
+      document.getElementById("topPlayer").textContent = "Jogadora: " + playerName;
+
+      selectedQuestions = shuffle(ALL_QUESTIONS).slice(0, amount);
+      currentIndex = 0;
+      memories = [];
+      inventory = [];
+      state = {
+        coragem: 0,
+        empatia: 0,
+        estrategia: 0,
+        instinto: 0,
+        vinculo: 0,
+        energy: 50,
+        morale: 50,
+        trust: 50,
+        bondmate: 50
+      };
+
+      document.getElementById("startScreen").classList.remove("active");
+      document.getElementById("quizScreen").classList.add("active");
+      updateSide();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = selectedQuestions[currentIndex];
+      document.getElementById("counter").textContent = `Capítulo ${currentIndex + 1} de ${selectedQuestions.length}`;
+      document.getElementById("chapterMood").textContent = q.mood;
+      document.getElementById("questionTitle").textContent = q.title;
+      document.getElementById("questionText").textContent = q.text;
+      document.getElementById("progressBar").style.width = `${(currentIndex / selectedQuestions.length) * 100}%`;
+
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = "";
+
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<strong>${option.label}</strong>`;
+        btn.onclick = () => chooseOption(option);
+        box.appendChild(btn);
+      });
+
+      document.getElementById("feedbackBox").style.display = "none";
+    }
+
+    function chooseOption(option) {
+      Object.keys(option.effects).forEach(key => {
+        if (key in state) state[key] += option.effects[key];
+      });
+
+      if (typeof option.bondmate === "number") {
+        state.bondmate += option.bondmate;
+      }
+
+      state.energy = clamp(state.energy);
+      state.morale = clamp(state.morale);
+      state.trust = clamp(state.trust);
+      state.bondmate = clamp(state.bondmate);
+
+      if (option.add) {
+        option.add.forEach(item => {
+          if (!inventory.includes(item)) inventory.push(item);
+        });
+      }
+
+      memories.push(option.note);
+
+      const feedback = document.getElementById("feedbackBox");
+      feedback.textContent = option.note;
+      feedback.style.display = "block";
+
+      updateSide();
+
+      setTimeout(() => {
+        currentIndex++;
+        if (currentIndex >= selectedQuestions.length) {
+          finishGame();
+        } else {
+          renderQuestion();
+        }
+      }, 550);
+    }
+
+    function updateBar(id, value) {
+      document.getElementById(id + "Value").textContent = value;
+      document.getElementById(id + "Bar").style.width = Math.min(value, 100) + "%";
+    }
+
+    function updateTrait(id, value) {
+      document.getElementById(id + "Value").textContent = value;
+      document.getElementById(id + "Bar").style.width = Math.min(value * 5, 100) + "%";
+    }
+
+    function updateSide() {
+      updateBar("energy", state.energy);
+      updateBar("morale", state.morale);
+      updateBar("trust", state.trust);
+      updateBar("bondmate", state.bondmate);
+
+      updateTrait("coragem", state.coragem);
+      updateTrait("empatia", state.empatia);
+      updateTrait("estrategia", state.estrategia);
+      updateTrait("instinto", state.instinto);
+      updateTrait("vinculo", state.vinculo);
+
+      const inventoryBox = document.getElementById("inventoryBox");
+      inventoryBox.innerHTML = "";
+      if (!inventory.length) {
+        inventoryBox.innerHTML = `<div class="empty">Nada importante ainda.</div>`;
+      } else {
+        inventory.forEach(item => {
+          const el = document.createElement("span");
+          el.className = "pill";
+          el.textContent = item;
+          inventoryBox.appendChild(el);
+        });
+      }
+
+      const memoryBox = document.getElementById("memoryBox");
+      memoryBox.innerHTML = "";
+      if (!memories.length) {
+        memoryBox.innerHTML = `<div class="empty">Sua jornada ainda não começou.</div>`;
+      } else {
+        memories.slice(-4).forEach(note => {
+          const el = document.createElement("span");
+          el.className = "pill";
+          el.textContent = note;
+          memoryBox.appendChild(el);
+        });
+      }
+    }
+
+    function topTraits() {
+      return Object.entries({
+        coragem: state.coragem,
+        empatia: state.empatia,
+        estrategia: state.estrategia,
+        instinto: state.instinto,
+        vinculo: state.vinculo
+      }).sort((a,b) => b[1] - a[1]);
+    }
+
+    function buildCompanionEnding() {
+      if (state.bondmate >= 75) {
+        return "Nessa terminou sua jornada vendo você como lar. Entre medo, frio e perda, ela aprendeu que podia confiar em você de verdade.";
+      }
+      if (state.bondmate >= 50) {
+        return "Nessa confiou em você, mesmo sem entender todas as suas decisões. O vínculo de vocês sobreviveu às partes mais difíceis.";
+      }
+      if (state.bondmate >= 30) {
+        return "Nessa ficou ao seu lado, mas sempre com uma distância invisível. Havia respeito, porém não paz completa.";
+      }
+      return "Nessa sobreviveu perto de você, mas não com você. Em algum ponto da estrada, o vínculo de vocês rachou demais.";
+    }
+
+    function buildResult() {
+      const sorted = topTraits();
+      const top = sorted[0][0];
+      const second = sorted[1][0];
+
+      const first = memories.slice(0, 5).join(" ");
+      const middle = memories.slice(5, 13).join(" ");
+      const end = memories.slice(13).join(" ");
+
+      const lowMorale = state.morale < 35;
+      const lowTrust = state.trust < 35;
+      const highEnergy = state.energy > 55;
+      const highBond = state.bondmate >= 75;
+
+      if ((top === "vinculo" && second === "empatia") || (top === "empatia" && second === "vinculo")) {
+        return {
+          tag: "Amor, perda e resistência",
+          role: "Coração sobrevivente",
+          shortSummary: "Você sobreviveu sem se tornar de pedra. Seu maior poder foi continuar amando em um mundo feito para arrancar isso.",
+          lazySummary: `${playerName} seria a pessoa que protege, acolhe e cria laço até nas ruínas. Sensível, intensa e perigosamente leal.`,
+          fullStory: `${first || "Desde o começo, você reagiu ao colapso sem abandonar a própria humanidade."} ${middle || "Ao longo da jornada, suas decisões mostraram que vínculo, para você, nunca foi fraqueza — foi resistência."} ${end || "Mesmo machucada, você continuou escolhendo pessoas em vez de muros."} ${lowMorale ? "Isso te custou paz interior, e parte de você terminou cansada demais para fingir força." : "Isso te deu uma força rara: a de continuar inteira num mundo que só premia dureza."} ${lowTrust ? "Mesmo assim, confiança total nunca foi simples. Você amou com uma mão no coração e a outra pronta para reagir." : "Você construiu laços reais e permitiu que outros se aproximassem sem deixar de ser forte."} ${highBond ? "Com Nessa, esse vínculo virou quase família — um refúgio improvável em meio às ruínas." : "Sua ligação com Nessa foi importante, ainda que marcada por tensão e medo."} Você terminou como o tipo de sobrevivente que prova que afeto também é arma, abrigo e legado.`
+        };
+      }
+
+      if (top === "empatia") {
+        return {
+          tag: "Humanidade preservada",
+          role: "Protetora ferida",
+          shortSummary: "Você atravessou o apocalipse sem deixar sua humanidade morrer primeiro.",
+          lazySummary: `${playerName} seria a sobrevivente que ajuda, acolhe e protege. Não a mais fria, mas talvez a mais difícil de esquecer.`,
+          fullStory: `${first || "Você respondeu ao caos com cuidado em vez de indiferença."} ${middle || "Mesmo quando o mundo exigia brutalidade, você continuou enxergando dor, fragilidade e culpa nos outros."} ${end || "No fim, sua trajetória foi a de alguém que se recusou a deixar o lado humano apodrecer por completo."} ${lowMorale ? "Isso te feriu por dentro mais do que você gostaria de admitir." : "Isso te deu uma força silenciosa que sustentou gente demais."} ${highBond ? "Nessa encontrou em você mais do que proteção: encontrou ternura onde ela parecia impossível." : "Seu cuidado deixou marcas profundas em quem caminhou ao seu lado."}`
+        };
+      }
+
+      if (top === "coragem") {
+        return {
+          tag: "Bravura sob ruína",
+          role: "Linha de frente",
+          shortSummary: "Você foi feita para entrar primeiro quando o perigo encosta. O medo existe, mas nunca chega antes de você.",
+          lazySummary: `${playerName} seria a pessoa que vai na frente, assume o risco e segura o caos no braço.`,
+          fullStory: `${first || "Desde cedo, você entendeu que alguém precisaria agir quando todo o resto congelasse."} ${middle || "Sua jornada foi marcada por decisões ousadas, confrontos diretos e uma presença difícil de ignorar."} ${end || "Mesmo quando tudo mandava recuar, você escolheu avançar."} ${highEnergy ? "Seu corpo resistiu porque sua vontade de seguir em frente foi ainda maior." : "Mesmo cansada, você se recusou a virar espectadora da própria história."} ${lowTrust ? "Você nem sempre confiou nos outros, e por isso carregou peso demais sozinha." : "Quando teve gente ao lado, virou a muralha que o grupo precisava."} Você terminou como alguém que não atravessa o fim do mundo em silêncio — atravessa como impacto.`
+        };
+      }
+
+      if (top === "estrategia") {
+        return {
+          tag: "Cálculo, visão e controle",
+          role: "Mente tática",
+          shortSummary: "Você sobrevive lendo padrões, antecipando perigo e fazendo escolhas que outros demoram demais para entender.",
+          lazySummary: `${playerName} seria a sobrevivente calculista, inteligente e extremamente eficiente.`,
+          fullStory: `${first || "Você percebeu rápido que emoção sem direção também mata."} ${middle || "Cada capítulo da sua jornada foi moldado por leitura de ambiente, risco calculado e controle do que podia ser controlado."} ${end || "Enquanto muita gente reagia, você já estava alguns passos à frente."} ${lowTrust ? "Isso te isolou em vários momentos, porque nem todo mundo entende quem pensa antes de sentir." : "Sua clareza ajudou a manter mais gente viva do que talvez elas admitam."} ${highBond ? "Com Nessa, você encontrou raro equilíbrio entre cálculo e cuidado." : "Mesmo quando parecia fria, sua estratégia escondia o desejo profundo de manter tudo de pé."} No fim, sua força foi a lucidez.`
+        };
+      }
+
+      return {
+        tag: "Resistência pura",
+        role: "Sobrevivente solitária",
+        shortSummary: "Seu corpo aprendeu a continuar viva antes de aprender a confiar. Seu instinto sempre soube sair antes que o chão cedesse.",
+        lazySummary: `${playerName} seria a mais difícil de derrubar: desconfiada, resistente e movida por instinto puro.`,
+        fullStory: `${first || "Desde o início, você percebeu que sobreviver exigia movimento, alerta e pouca ilusão."} ${middle || "Sua jornada foi feita de recuos inteligentes, leitura de perigo e decisões tomadas rápido demais para quem olha de fora."} ${end || "Em muitos momentos, continuar viva significou escolher a si mesma quando ninguém mais faria isso."} ${lowMorale ? "Isso deixou marcas fundas, e parte de você terminou mais cansada do que admite." : "Isso te tornou firme de um jeito que pouca gente conseguiria."} ${highBond ? "Ainda assim, com Nessa, algo em você se permitiu baixar a guarda mais do que o esperado." : "Mesmo mantendo distância, sua presença foi impossível de apagar."} Sua história não foi suave. Foi a de alguém que simplesmente se recusou a desaparecer.`
+      };
+    }
+
+    function finishGame() {
+      document.getElementById("quizScreen").classList.remove("active");
+      document.getElementById("resultScreen").classList.add("active");
+      document.getElementById("progressBar").style.width = "100%";
+
+      const result = buildResult();
+      document.getElementById("resultTag").textContent = result.tag;
+      document.getElementById("resultTitle").textContent = `${playerName}, seu destino foi: ${result.role}`;
+      document.getElementById("shortSummary").textContent = result.shortSummary;
+      document.getElementById("lazySummary").textContent = result.lazySummary;
+      document.getElementById("fullStory").textContent = result.fullStory;
+      document.getElementById("companionEnding").textContent = buildCompanionEnding();
+
+      const finalInventory = document.getElementById("finalInventory");
+      finalInventory.innerHTML = "";
+      if (!inventory.length) {
+        finalInventory.innerHTML = `<div class="empty">Você terminou com quase nada além da própria força.</div>`;
+      } else {
+        inventory.forEach(item => {
+          const el = document.createElement("span");
+          el.className = "pill";
+          el.textContent = item;
+          finalInventory.appendChild(el);
+        });
+      }
+    }
+
+    function restartGame() {
+      document.getElementById("resultScreen").classList.remove("active");
+      document.getElementById("startScreen").classList.add("active");
+      document.getElementById("playerName").value = "";
+      document.getElementById("progressBar").style.width = "0%";
+      document.getElementById("feedbackBox").style.display = "none";
+      document.getElementById("topPlayer").textContent = "Jogadora: —";
+      document.getElementById("inventoryBox").innerHTML = `<div class="empty">Nada importante ainda.</div>`;
+      document.getElementById("memoryBox").innerHTML = `<div class="empty">Sua jornada ainda não começou.</div>`;
+    }
+  </script>
+</body>
+</html>
